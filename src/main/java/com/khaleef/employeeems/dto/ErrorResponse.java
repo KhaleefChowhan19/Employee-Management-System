@@ -1,0 +1,49 @@
+package com.khaleef.employeeems.dto;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+
+/**
+ * Consistent JSON shape for every error response the API returns,
+ * so client code (or Postman tests) can rely on one structure
+ * whether it's a 404, 409, or 400.
+ */
+public class ErrorResponse {
+
+    private final LocalDateTime timestamp = LocalDateTime.now();
+    private final int status;
+    private final String error;
+    private final String message;
+    private final Map<String, String> fieldErrors;
+
+    public ErrorResponse(int status, String error, String message) {
+        this(status, error, message, null);
+    }
+
+    public ErrorResponse(int status, String error, String message, Map<String, String> fieldErrors) {
+        this.status = status;
+        this.error = error;
+        this.message = message;
+        this.fieldErrors = fieldErrors;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public Map<String, String> getFieldErrors() {
+        return fieldErrors;
+    }
+}

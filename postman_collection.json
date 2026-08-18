@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Employee Management System API",
+    "description": "CRUD endpoints for the Spring Boot Employee Management System. Import into Postman and set the {{baseUrl}} variable (default http://localhost:8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "employeeId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Khaleef\",\n  \"lastName\": \"Chowhan\",\n  \"email\": \"khaleef.demo@example.com\",\n  \"department\": \"Engineering\",\n  \"salary\": 65000\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/employees", "host": ["{{baseUrl}}"], "path": ["api", "employees"] }
+      }
+    },
+    {
+      "name": "Get All Employees",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/employees", "host": ["{{baseUrl}}"], "path": ["api", "employees"] }
+      }
+    },
+    {
+      "name": "Get Employee By Id",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["api", "employees", "{{employeeId}}"] }
+      }
+    },
+    {
+      "name": "Get Employees By Department",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/employees/department/Engineering", "host": ["{{baseUrl}}"], "path": ["api", "employees", "department", "Engineering"] }
+      }
+    },
+    {
+      "name": "Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Khaleef\",\n  \"lastName\": \"Chowhan\",\n  \"email\": \"khaleef.demo@example.com\",\n  \"department\": \"Engineering\",\n  \"salary\": 72000\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["api", "employees", "{{employeeId}}"] }
+      }
+    },
+    {
+      "name": "Delete Employee",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["api", "employees", "{{employeeId}}"] }
+      }
+    },
+    {
+      "name": "Error Case - Invalid Email",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Bad\",\n  \"lastName\": \"Data\",\n  \"email\": \"not-an-email\",\n  \"department\": \"Sales\",\n  \"salary\": 40000\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/employees", "host": ["{{baseUrl}}"], "path": ["api", "employees"] }
+      }
+    },
+    {
+      "name": "Error Case - Employee Not Found",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/employees/999999", "host": ["{{baseUrl}}"], "path": ["api", "employees", "999999"] }
+      }
+    }
+  ]
+}
